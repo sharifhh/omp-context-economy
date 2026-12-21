@@ -1,13 +1,13 @@
 {
-  "name": "@sharifhh/context-economy",
-  "version": "1.0.0",
+  "name": "omp-context-economy",
+  "version": "1.0.1",
   "description": "Recoverable tool previews, symbol-level reads and branch-aware context recall for Oh My Pi (OMP).",
   "author": "sharifhh",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sharifhh/context-economy.git"
+    "url": "git+https://github.com/sharifhh/omp-context-economy.git"
   },
-  "homepage": "https://github.com/sharifhh/context-economy",
+  "homepage": "https://github.com/sharifhh/omp-context-economy",
   "keywords": ["omp", "oh-my-pi", "context", "extensions"],
   "type": "module",
   "main": "./index.ts",
