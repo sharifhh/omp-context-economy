@@ -1,0 +1,25 @@
+{
+  "name": "@sharifhh/context-economy",
+  "version": "1.0.0",
+  "description": "Recoverable tool previews, symbol-level reads and branch-aware context recall for Oh My Pi (OMP).",
+  "author": "sharifhh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sharifhh/context-economy.git"
+  },
+  "homepage": "https://github.com/sharifhh/context-economy",
+  "keywords": ["omp", "oh-my-pi", "context", "extensions"],
+  "type": "module",
+  "main": "./index.ts",
+  "omp": { "extensions": ["./index.ts"] },
+  "files": ["index.ts", "preview.ts", "savings.ts", "symbols.ts", "windows.ts"],
+  "scripts": { "test": "bun test" },
+  "dependencies": {
+    "gpt-tokenizer": "4.1.2",
+    "typescript": "5.9.3"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  }
+}

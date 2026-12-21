@@ -1,0 +1,7 @@
+node_modules/
+*.tgz
+*.sqlite*
+.env*
+.npmrc
+.omp/
+.DS_Store
