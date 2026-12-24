@@ -1,4 +1,7 @@
-import ts from "typescript";
+import type TypeScript from "typescript";
+
+// Loaded on the first symbol read: the compiler costs every process tens of MB.
+let ts: typeof TypeScript;
 export function parseWindow(path: string, text: string) {
 	const match = /^(.+?):(\d+-\d+(?:,\d+-\d+)*)$/.exec(path.replace(/:raw(?=:|$)/, ""));
 	if (!match) return;
@@ -36,10 +39,11 @@ export function difference(path: string, text: string, resident: Iterable<{ path
 }
 
 export function declaration(file: string, text: string, symbol: string) {
+	ts ??= require("typescript");
 	const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
 	if ("parseDiagnostics" in source && (source.parseDiagnostics as unknown[]).length) return;
 	const matches: string[] = [];
-	function visit(node: ts.Node) {
+	function visit(node: TypeScript.Node) {
 		if (ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node) || ts.isInterfaceDeclaration(node) ||
 			ts.isTypeAliasDeclaration(node) || ts.isEnumDeclaration(node) || ts.isMethodDeclaration(node) || ts.isVariableDeclaration(node)) {
 			if (node.name?.getText(source) === symbol) {

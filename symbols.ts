@@ -1,9 +1,9 @@
 import { resolve } from "node:path";
 import type { SessionEntry, SessionMessageEntry } from "@oh-my-pi/pi-coding-agent";
-import { countTokens } from "gpt-tokenizer/encoding/o200k_base";
+import { countTokens, Encoding } from "@oh-my-pi/pi-natives";
 import { declaration } from "./windows";
 
-const ordinary = { disallowedSpecial: new Set<string>() };
+const tokens = (text: string) => countTokens(text, Encoding.O200kBase);
 const codePath = /\.[cm]?[jt]sx?$/i;
 const broad = /\b(?:whole|full file|entire|all|compare|versus|vs|callers?|callsites?|references?|usages?|dependencies|overview|surrounding|imports?|exports?|tests?|verbatim|raw|outline|related|across|both)\b/i;
 
@@ -74,11 +74,11 @@ export function selectSymbol(path: string, name: string, text: string, details: 
 }
 
 export function measure(mode: Measurement["mode"], path: string, before: string, after: string): Measurement {
-	return { mode, path, before: countTokens(before, ordinary), after: countTokens(after, ordinary) };
+	return { mode, path, before: tokens(before), after: tokens(after) };
 }
 
 export function tokenDifference(before: string, after: string) {
-	return countTokens(before, ordinary) - countTokens(after, ordinary);
+	return tokens(before) - tokens(after);
 }
 
 type Result = Extract<SessionMessageEntry["message"], { role: "toolResult" }>;
@@ -86,7 +86,7 @@ type Tally = { calls: number; tokens: number };
 
 export function charge(group: Tally, result: Result) {
 	group.calls++;
-	for (const part of result.content) if (part.type === "text") group.tokens += countTokens(part.text, ordinary);
+	for (const part of result.content) if (part.type === "text") group.tokens += tokens(part.text);
 	// If this call only happened to recover evidence, its hypothetical uncompressed
 	// result is not a saving. Its actual result already includes any fallback note.
 	if (result.isError) return 0;
